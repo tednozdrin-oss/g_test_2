@@ -4,7 +4,7 @@
 @font-face{font-family:DinText;src:url('./assets/DINPro-Medium.otf') format('opentype');font-weight:500;font-display:swap}
 *{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:#000;color:white;font-family:DinText,Arial,sans-serif}body{overflow-x:hidden}.hero{position:relative;min-height:540px;height:100svh;overflow:hidden;isolation:isolate;background:#1a0c09}.background{position:absolute;inset:0;background:url('./assets/bg.webp') center center/cover no-repeat;z-index:-1}.frame{position:absolute;inset:0;container-type:size}.card{position:absolute;left:4.1667%;bottom:15%;width:60.625%;height:60%;padding:4cqh 1.6667cqw;border-radius:8px;background:rgba(23,23,26,.4);backdrop-filter:blur(50px);display:flex;flex-direction:column;justify-content:space-between;z-index:1}.card h1{font-family:DinHero,'Arial Narrow',Arial,sans-serif;font-style:italic;font-weight:700;font-size:3.6111cqw;line-height:1;letter-spacing:-.0361cqw;margin:0}.card p{font-size:1.1111cqw;line-height:1.5;width:21.875cqw;margin:0;color:white}.scene{position:absolute;left:45%;top:2%;width:55%;height:100%;z-index:2;pointer-events:none}.scene canvas{display:block;width:100%;height:100%;touch-action:none;pointer-events:auto;cursor:grab}.scene canvas:active{cursor:grabbing}/* Cursor-driven studio light: background only, gently damped in both axes. */
 .background{overflow:hidden;isolation:isolate;--light-x:0%;--light-y:0%}
-.background::after{content:'';position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(ellipse 29% 35% at 57% 40%,rgba(255,215,156,.22) 0%,rgba(255,157,72,.13) 25%,rgba(255,125,36,.045) 58%,transparent 100%);mix-blend-mode:screen;opacity:.72;transform:translate3d(var(--light-x),var(--light-y),0);will-change:transform}
+.background::after{content:'';position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(ellipse 29% 35% at 57% 40%,rgba(255,215,156,.30) 0%,rgba(255,157,72,.18) 25%,rgba(255,125,36,.062) 58%,transparent 100%);mix-blend-mode:screen;opacity:.74;transform:translate3d(var(--light-x),var(--light-y),0);will-change:transform}
 @media(prefers-reduced-motion:reduce){.background::after{will-change:auto;opacity:.45;transform:none}}
 /* Hotspots: one-time staggered reveal, restrained halo, directional glass tooltip. */
 .hotspots{position:absolute;inset:0;z-index:3;pointer-events:none;--spot-ease:cubic-bezier(.22,1,.36,1)}
@@ -23,16 +23,29 @@
 #tip1{--tip-x:-7px;transform-origin:top right;clip-path:inset(0 0 0 100% round 8px)}
 .tooltip.open,#tip1.open{opacity:1;visibility:visible;transform:translate(0,0) scale(1);clip-path:inset(0 0 0 0 round 8px);transition:opacity .38s ease,transform .52s var(--spot-ease),visibility 0s,clip-path .52s var(--spot-ease)}
 .tooltip .tooltip-icon{width:24px;height:24px;flex:none}.tooltip .tooltip-icon,.tooltip span{opacity:0;transform:translateY(3px);transition:opacity .2s ease,transform .4s var(--spot-ease)}.tooltip.open .tooltip-icon,.tooltip.open span{opacity:1;transform:translateY(0);transition-delay:.12s}
-.toggle{position:absolute;right:18px;top:18px;z-index:5;background:#141414c9;color:#fff;border:1px solid #ffffff30;border-radius:4px;padding:10px 12px;font:11px monospace;cursor:pointer}.controls{position:absolute;right:18px;top:58px;width:255px;z-index:6;background:#131313ec;color:#eee;border:1px solid #ffffff26;border-radius:6px;padding:15px;font:11px/1.5 monospace;backdrop-filter:blur(15px);max-height:calc(100% - 76px);overflow:auto}.controls[hidden]{display:none}.controls h2{font-size:11px;letter-spacing:.08em;margin:0 0 14px}.control{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:0 0 10px}.control input[type=range]{grid-column:1/-1;width:100%;margin:0;accent-color:#e8e8e8}.control output{color:#aaa;font-variant-numeric:tabular-nums}.check{display:flex;gap:8px;align-items:center;margin:10px 0}.controls button{width:100%;padding:8px;background:transparent;color:inherit;border:1px solid #ffffff40;border-radius:4px;cursor:pointer;font:inherit}.loading{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-content:center;text-align:center;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1);padding:24px}.loading.done{opacity:0;pointer-events:none}.loading span{font:500 16px/1.4 DinText,Arial,sans-serif;animation:pulse 1.6s ease-in-out infinite}.loading.error span{animation:none}.loading button{margin:16px auto 0;background:none;color:white;border:1px solid #555;padding:8px 16px;border-radius:4px;cursor:pointer}.loading button[hidden]{display:none}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}@media(max-width:700px){.hero{min-height:760px}.scene{left:0;top:0;width:100%;height:65%}.card{left:5%;bottom:5%;width:90%;height:32%;padding:22px}.card h1{font-size:36px}.card p{width:auto;max-width:340px;font-size:14px}.tooltip{font-size:13px;line-height:17px;padding:12px 24px;gap:5px}.tooltip .tooltip-icon{width:20px;height:20px}}@media(prefers-reduced-motion:reduce){.loading,.tooltip,.hotspot,.hotspot::after,.tooltip .tooltip-icon,.tooltip span{transition:none}.loading span,.hotspots.is-ready .hotspot:not([hidden]),.hotspots.is-ready .hotspot::before{animation:none}.hotspots.is-ready .hotspot:not([hidden]){opacity:1;transform:translate(-50%,-50%)}.hotspot::before{display:none}}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><main class="hero"><div class="background" aria-hidden="true"></div><div class="frame" id="frame"><article class="card"><h1>Энергия<br>вашего двигателя</h1><p>Моторные масла G‑Energy обеспечивают мгновенную защиту двигателя как в ежедневных городских поездках, так и на сложных маршрутах с повышенными нагрузками</p></article><div class="scene" id="scene"></div><div class="hotspots" id="hotspots"><button class="hotspot" id="spot1" aria-label="Мгновенная защита двигателя" aria-describedby="tip1" aria-expanded="false" hidden></button><button class="hotspot" id="spot2" aria-label="Стабильная работа в любых условиях" aria-describedby="tip2" aria-expanded="false" hidden></button><div class="tooltip" id="tip1" role="tooltip" aria-hidden="true"><img class="tooltip-icon" src="./assets/Shield.svg" width="24" height="24" alt="" aria-hidden="true"><span>Мгновенная<br>защита двигателя</span></div><div class="tooltip" id="tip2" role="tooltip" aria-hidden="true"><img class="tooltip-icon" src="./assets/Sun.svg" width="24" height="24" alt="" aria-hidden="true"><span>Стабильная работа<br>в любых условиях</span></div></div></div><button class="toggle" id="toggle" aria-expanded="false">SCENE SETTINGS +</button><aside class="controls" id="controls" hidden><h2>G-ENERGY / SCENE</h2><div id="sliders"></div><label class="check"><input type="checkbox" id="auto" checked> Автоматическое движение</label><label class="check"><input type="checkbox" id="mouse" checked> Реакция на курсор</label><button id="reset">RESET SETTINGS</button></aside></main><div class="loading" id="loading" role="status" aria-live="polite"><span id="loadingText">Загрузка…</span><button id="retry" hidden onclick="location.reload()">Повторить</button></div>
+.loading{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-content:center;text-align:center;transition:opacity 1.1s cubic-bezier(.22,.61,.36,1);padding:24px}.loading.done{opacity:0;pointer-events:none}.loading span{font:500 16px/1.4 DinText,Arial,sans-serif;animation:pulse 1.6s ease-in-out infinite}.loading.error span{animation:none}.loading button{margin:16px auto 0;background:none;color:white;border:1px solid #555;padding:8px 16px;border-radius:4px;cursor:pointer}.loading button[hidden]{display:none}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}@media(max-width:700px){.hero{min-height:760px}.scene{left:0;top:0;width:100%;height:65%}.card{left:5%;bottom:5%;width:90%;height:32%;padding:22px}.card h1{font-size:36px}.card p{width:auto;max-width:340px;font-size:14px}.tooltip{font-size:13px;line-height:17px;padding:12px 24px;gap:5px}.tooltip .tooltip-icon{width:20px;height:20px}}@media(prefers-reduced-motion:reduce){.loading,.tooltip,.hotspot,.hotspot::after,.tooltip .tooltip-icon,.tooltip span{transition:none}.loading span,.hotspots.is-ready .hotspot:not([hidden]),.hotspots.is-ready .hotspot::before{animation:none}.hotspots.is-ready .hotspot:not([hidden]){opacity:1;transform:translate(-50%,-50%)}.hotspot::before{display:none}}
+
+/* Header / Figma 5:11: static navigation preview, independent of the WebGL canvas. */
+.site-header{position:absolute;inset:0 0 auto;z-index:10;height:80px;background:rgba(23,23,26,.9);color:#fff;font:500 16px/20px DinText,Arial,sans-serif}
+.header-inner{height:100%;padding:0 4.166667%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.header-left,.header-nav,.header-actions,.nav-item,.header-action{display:flex;align-items:center}
+.header-left{gap:clamp(24px,calc(46vw - 446px),216px);min-width:0}
+.brand-logo{display:block;flex:none;width:185px;height:33px;object-fit:contain}
+.header-nav{gap:24px;white-space:nowrap}.nav-item{gap:4px;height:48px;flex:none}
+.nav-caret{display:grid;place-items:center;width:24px;height:24px;flex:none}.nav-caret::after{content:'';display:block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.header-actions{gap:12px;flex:none}.header-action{height:48px;padding:0 20px;justify-content:center;white-space:nowrap;border-radius:4px}.header-action.secondary{border:1px solid rgba(255,255,255,.2)}.header-action.primary{background:#e35205}
+@media(max-width:1050px){.header-left{gap:24px}.header-nav{gap:16px}.header-action{padding:0 14px}.header-inner{gap:16px}.brand-logo{width:160px;height:auto}}
+@media(max-width:950px){.site-header{height:auto;min-height:80px}.header-inner{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 5% 8px}.header-left{display:contents}.brand-logo{grid-column:1;grid-row:1;width:145px}.header-actions{grid-column:2;grid-row:1;gap:8px}.header-action{height:36px;font-size:13px;padding:0 10px}.header-nav{grid-column:1/-1;grid-row:2;gap:20px;overflow-x:auto;scrollbar-width:none}.nav-item{height:36px;font-size:14px}.nav-caret{width:16px;height:16px}}
+@media(max-width:700px){.hero .scene{top:12%;height:52%}.hero .card{bottom:4%;height:32%}.header-action.secondary{display:none}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><main class="hero"><div class="background" aria-hidden="true"></div><div class="frame" id="frame"><article class="card"><h1>Энергия<br>вашего двигателя</h1><p>Моторные масла G‑Energy обеспечивают мгновенную защиту двигателя как в ежедневных городских поездках, так и на сложных маршрутах с повышенными нагрузками</p></article><div class="scene" id="scene"></div><div class="hotspots" id="hotspots"><button class="hotspot" id="spot1" aria-label="Мгновенная защита двигателя" aria-describedby="tip1" aria-expanded="false" hidden></button><button class="hotspot" id="spot2" aria-label="Стабильная работа в любых условиях" aria-describedby="tip2" aria-expanded="false" hidden></button><div class="tooltip" id="tip1" role="tooltip" aria-hidden="true"><img class="tooltip-icon" src="./assets/Shield.svg" width="24" height="24" alt="" aria-hidden="true"><span>Мгновенная<br>защита двигателя</span></div><div class="tooltip" id="tip2" role="tooltip" aria-hidden="true"><img class="tooltip-icon" src="./assets/Sun.svg" width="24" height="24" alt="" aria-hidden="true"><span>Стабильная работа<br>в любых условиях</span></div></div></div><header class="site-header" data-node-id="7:399"><div class="header-inner"><div class="header-left"><img class="brand-logo" src="./assets/g_logo.svg" width="185" height="33" alt="G-Energy — моторное масло"><nav class="header-nav" aria-label="Основное меню"><span class="nav-item">Продукция<span class="nav-caret" aria-hidden="true"></span></span><span class="nav-item">Бренд<span class="nav-caret" aria-hidden="true"></span></span><span class="nav-item">Где купить</span><span class="nav-item">Сервис</span></nav></div><div class="header-actions"><span class="header-action secondary">Для бизнеса</span><span class="header-action primary">Подобрать масло</span></div></div></header></main><div class="loading" id="loading" role="status" aria-live="polite"><span id="loadingText">Загрузка…</span><button id="retry" hidden onclick="location.reload()">Повторить</button></div>
 <script>
-const toggle=document.getElementById('toggle'),controls=document.getElementById('controls');toggle.addEventListener('click',()=>{controls.hidden=!controls.hidden;toggle.textContent=controls.hidden?'SCENE SETTINGS +':'SCENE SETTINGS −';toggle.setAttribute('aria-expanded',String(!controls.hidden))});window.sceneReady=false;window.sceneError=function(message){if(window.sceneReady)return;document.getElementById('loading').classList.add('error');document.getElementById('loadingText').textContent=message;document.getElementById('retry').hidden=false};window.sceneWatchdog=setTimeout(()=>window.sceneError('Загрузка занимает больше времени. Проверьте подключение.'),45000);window.addEventListener('error',e=>{if(!window.sceneReady&&e.target?.tagName==='SCRIPT')window.sceneError('Не удалось загрузить 3D-сцену.')},true);
+window.sceneReady=false;window.sceneError=function(message){if(window.sceneReady)return;document.getElementById('loading').classList.add('error');document.getElementById('loadingText').textContent=message;document.getElementById('retry').hidden=false};window.sceneWatchdog=setTimeout(()=>window.sceneError('Загрузка занимает больше времени. Проверьте подключение.'),45000);window.addEventListener('error',e=>{if(!window.sceneReady&&e.target?.tagName==='SCRIPT')window.sceneError('Не удалось загрузить 3D-сцену.')},true);
 
 // Background light is independent of the WebGL scene. A restrained two-axis parallax
 // follows the pointer, holds briefly, then settles into its neutral studio position.
 (()=>{
   const hero=document.querySelector('.hero'), bg=hero.querySelector('.background');
-  const enabled=document.getElementById('mouse'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=n=>Math.max(-1,Math.min(1,n));
   const travelX=14,travelY=12,holdMs=1200,followTime=.26,returnTime=.65;
   let x=0,y=0,targetX=0,targetY=0,lastInput=-Infinity,lastFrame=0,raf=0;
@@ -41,7 +54,7 @@ const toggle=document.getElementById('toggle'),controls=document.getElementById(
   function tick(now){
     raf=0;
     const dt=Math.max(0,Math.min((now-lastFrame)/1000,.05));lastFrame=now;
-    const active=enabled.checked&&!reduced.matches&&now-lastInput<holdMs;
+    const active=!reduced.matches&&now-lastInput<holdMs;
     const tx=active?targetX:0,ty=active?targetY:0;
     const k=1-Math.exp(-dt/(active?followTime:returnTime));
     x+=(tx-x)*k;y+=(ty-y)*k;
@@ -52,7 +65,7 @@ const toggle=document.getElementById('toggle'),controls=document.getElementById(
     if(active||!settled)raf=requestAnimationFrame(tick);
   }
   hero.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||!enabled.checked||reduced.matches||e.target.closest('.controls,.toggle'))return;
+    if(e.pointerType!=='mouse'||reduced.matches)return;
     const r=hero.getBoundingClientRect();if(!r.width||!r.height)return;
     targetX=clamp(2*(e.clientX-r.left)/r.width-1)*travelX;
     targetY=clamp(2*(e.clientY-r.top)/r.height-1)*travelY;
@@ -60,8 +73,6 @@ const toggle=document.getElementById('toggle'),controls=document.getElementById(
   },{passive:true});
   hero.addEventListener('pointerleave',()=>{lastInput=-Infinity;start()});
   window.addEventListener('blur',neutral);
-  enabled.addEventListener('change',neutral);
-  document.getElementById('reset').addEventListener('click',neutral);
   reduced.addEventListener('change',neutral);
 })();
 </script><script type="module">
@@ -69,7 +80,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
 const root=document.getElementById('scene'),frame=document.getElementById('frame');
-const defaults={speed:.65,amplitude:9,angle:23,tilt:8,scale:1.09,exposure:1.1,fill:1.5,rim:13.5,top:6.8,env:.5,float:1.2};const settings={...defaults};const fields=[['speed','Скорость',0,2,.05],['amplitude','Амплитуда °',0,12,1],['angle','Ракурс °',-15,30,1],['tilt','Фиксированный наклон °',-8,8,1],['scale','Масштаб',.6,1.35,.01],['exposure','Экспозиция',.4,2,.05],['fill','Холодный свет',0,10,.1],['rim','Оранжевый контровой',0,18,.1],['top','Верхний свет',0,10,.1],['env','Отражения',0,2,.05],['float','Парение',0,3,.1]];const ui={};for(const [key,label,min,max,step] of fields){const el=document.createElement('label');el.className='control';el.innerHTML=`<span>${label}</span><output>${settings[key]}</output><input type="range" min="${min}" max="${max}" step="${step}" value="${settings[key]}" aria-label="${label}">`;const input=el.querySelector('input'),out=el.querySelector('output');input.oninput=()=>{settings[key]=Number(input.value);out.value=input.value};document.getElementById('sliders').append(el);ui[key]={input,out};}
+const settings={speed:.65,amplitude:9,angle:23,tilt:8,scale:1.09,exposure:1.1,fill:1.5,rim:13.5,top:6.8,env:.5,float:1.2};
 // One-axis motion: persistent input, delayed handoff to idle, and an exact critically damped spring.
 let dragging=false,dragX=0,dragTarget=0,activePointer=null,phase=0;
 let interactionMode=null,interactionYaw=0,lastInteraction=-Infinity,yawVelocity=0;
@@ -80,13 +91,11 @@ function springStep(value,velocity,target,omega,dt){
   const error=value-target, decay=Math.exp(-omega*dt), temp=(velocity+omega*error)*dt;
   return [target+(error+temp)*decay,(velocity-omega*temp)*decay];
 }
-function resetInteraction(){dragging=false;activePointer=null;interactionMode=null;lastInteraction=-Infinity;}
-const auto=document.getElementById('auto'),mouse=document.getElementById('mouse');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced){auto.checked=false;mouse.checked=false}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const autoMotion=!reduced,cursorMotion=!reduced;
 const spots=[{button:document.getElementById('spot1'),tip:document.getElementById('tip1'),u:.18,v:.165,left:true},{button:document.getElementById('spot2'),tip:document.getElementById('tip2'),u:.73,v:.86,left:false}];let hovered=null,focused=null,pinned=null;const openSpot=()=>hovered||focused||pinned;
 function syncTips(){const active=openSpot();for(const s of spots){const open=active===s;s.button.setAttribute('aria-expanded',String(open));s.tip.classList.toggle('open',open);s.tip.setAttribute('aria-hidden',String(!open))}}
 function closeTips(){hovered=focused=pinned=null;syncTips()}
 for(const s of spots){s.button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=s;syncTips()}});s.button.addEventListener('pointerleave',()=>{if(hovered===s)hovered=null;syncTips()});s.button.addEventListener('focus',()=>{if(s.button.matches(':focus-visible')){focused=s;syncTips()}});s.button.addEventListener('blur',()=>{if(focused===s)focused=null;syncTips()});s.button.addEventListener('click',()=>{pinned=pinned===s?null:s;syncTips()});}document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hotspot'))closeTips()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeTips();document.activeElement?.blur()}});
-document.getElementById('reset').onclick=()=>{Object.assign(settings,defaults);for(const [k,v] of Object.entries(ui)){v.input.value=settings[k];v.out.value=settings[k]}auto.checked=!reduced;mouse.checked=!reduced;phase=0;resetInteraction();closeTips()};
 try{
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.setClearColor(0,0);root.prepend(renderer.domElement);const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(33,1,.05,100);camera.position.set(0,0,7.25);camera.lookAt(0,0,0);
  RectAreaLightUniformsLib.init();const envScene=new THREE.Scene();envScene.background=new THREE.Color(0x171317);function panel(color,intensity,w,h,pos){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(intensity),side:THREE.DoubleSide}));mesh.position.set(...pos);mesh.lookAt(0,0,0);envScene.add(mesh)}panel(0xc5e7ff,3.8,3,7,[-4,2,4]);panel(0xff6a18,5.0,2,7,[4,1,-3]);panel(0xffdfbb,2.8,5,3,[0,5,0]);panel(0x9ab8df,1.0,5,5,[0,0,6]);const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(envScene,.06).texture;envScene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});pmrem.dispose();
@@ -104,7 +113,7 @@ try{
  canvas.addEventListener('pointermove',e=>{
    if(dragging&&e.pointerId===activePointer){
      dragTarget=clampYaw(dragTarget+(e.clientX-dragX)*.0045);dragX=e.clientX;rememberInput('drag',dragTarget);
-   }else if(!dragging&&e.pointerType==='mouse'&&mouse.checked&&!reduced){
+   }else if(!dragging&&e.pointerType==='mouse'&&cursorMotion&&!reduced){
      const r=canvas.getBoundingClientRect();
      if(r.width>0){const x=THREE.MathUtils.clamp(2*(e.clientX-r.left)/r.width-1,-1,1);
        rememberInput('pointer',settings.angle*rad+x*MOTION.cursorRange);}
@@ -115,7 +124,6 @@ try{
  // Leaving the canvas does not snap back to zero: the last pose expires naturally.
  canvas.addEventListener('pointerleave',()=>{if(!dragging&&interactionMode==='pointer'&&performance.now()-lastInteraction<MOTION.holdMs)lastInteraction=performance.now()});
  window.addEventListener('blur',()=>{if(dragging){dragging=false;activePointer=null;rememberInput('drag',dragTarget)}closeTips()});
- mouse.addEventListener('change',()=>{if(!mouse.checked&&interactionMode==='pointer'){lastInteraction=performance.now()-MOTION.holdMs;}});
 
  // Calibrate both markers against the visible surface at the resting pose.
  rig.rotation.set(-settings.tilt*rad,settings.angle*rad,-3*rad);rig.scale.setScalar(settings.scale);rig.updateMatrixWorld(true);scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
@@ -126,9 +134,9 @@ try{
  const clock=new THREE.Clock();let floating=0,first=true;
  renderer.setAnimationLoop(()=>{
  const dt=Math.min(clock.getDelta(),.05),held=!!openSpot(),now=performance.now();
- if(auto.checked&&!held)phase+=dt*settings.speed;
+ if(autoMotion&&!held)phase+=dt*settings.speed;
  const neutral=settings.angle*rad;
- const idleYaw=clampYaw(neutral+(auto.checked?Math.sin(phase)*settings.amplitude*rad:0));
+ const idleYaw=clampYaw(neutral+(autoMotion?Math.sin(phase)*settings.amplitude*rad:0));
  // The last input remains active for 1.1 s, then blends continuously back to the running idle cycle.
  const age=now-lastInteraction;
  let weight=dragging?1:interactionMode?1-smooth01((age-MOTION.holdMs)/MOTION.returnMs):0;
@@ -139,7 +147,7 @@ try{
    const next=springStep(rig.rotation.y,yawVelocity,target,omega,dt);
    rig.rotation.y=clampYaw(next[0]);yawVelocity=rig.rotation.y===next[0]?next[1]:0;
    rig.rotation.x=-settings.tilt*rad;rig.rotation.z=-3*rad;
-   const floatTarget=auto.checked?Math.sin(phase*.85)*.025*settings.float*(dragging?.4:1):0;
+   const floatTarget=autoMotion?Math.sin(phase*.85)*.025*settings.float*(dragging?.4:1):0;
    floating=THREE.MathUtils.damp(floating,floatTarget,3,dt);rig.position.y=floating;
  }else{yawVelocity=0;}
  rig.scale.setScalar(settings.scale);renderer.toneMappingExposure=settings.exposure;key.intensity=settings.fill;rim.intensity=settings.rim;lower.intensity=settings.rim*.45;top.intensity=settings.top;scene.environmentIntensity=settings.env;renderer.render(scene,camera);placeSpots();if(first){first=false;window.sceneReady=true;clearTimeout(window.sceneWatchdog);const loading=document.getElementById('loading');requestAnimationFrame(()=>requestAnimationFrame(()=>{loading.classList.remove('error');loading.classList.add('done');loading.setAttribute('aria-hidden','true');setTimeout(()=>{loading.remove();document.getElementById('hotspots').classList.add('is-ready')},reduced?0:1120)}))}});
